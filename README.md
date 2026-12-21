@@ -1,21 +1,25 @@
 # kev-4b-pokerbench
 
-Kev-4B trained on all 550,040 PokerBench spots. Give it a poker spot and the legal options and it returns a probability for each option in one
-forward pass, so it can never choose an illegal move.
+**The strongest PokerBench model under 14B parameters that we know of. 91.7% pre-flop, 88.1% post-flop, from just 4B parameters.**
+
+It makes about half the errors of the PokerBench paper's own fine-tuned model at half the size. It scores every legal option in a single forward pass,
+about 41 ms on an RTX 5090, and can never choose an illegal move.
 
 **Weights and model card: [vitaminwater333/kev-4b-pokerbench](https://huggingface.co/vitaminwater333/kev-4b-pokerbench)**
 
-| PokerBench test set, exact match | Pre-flop | Post-flop |
-|---|---|---|
-| Kev-4B, untrained on poker | 45.8% | 44.4% |
-| Llama-3-8B fine-tuned (PokerBench paper) | 80.1% | 76.5% |
-| **kev-4b-pokerbench (4B)** | **91.7%** | **88.1%** |
+| PokerBench test set, exact match | Size | Pre-flop | Post-flop |
+|---|---|---|---|
+| **kev-4b-pokerbench** | **4B** | **91.7%** | **88.1%** |
+| Llama-3-8B, fine-tuned (PokerBench paper) | 8B | 80.1% | 76.5% |
+| GPT-4, untuned (PokerBench paper) | – | 55.0% | 52.2% |
+| Kev-4B, before this training | 4B | 45.8% | 44.4% |
 
-- 11.6 points above the paper's own model at half the size.
-- The best PokerBench score under 14B parameters we know of. A Qwen3-14B fine-tune scores about 1.5 points higher overall
+- **11.6 points clear of the paper's best model**, before and after the flop.
+- **More than 35 points clear of GPT-4** as tested in the paper.
+- **Punches far above its weight.** The best score we found anywhere is from a Qwen3-14B fine-tune: 3.5 times the size, for about 1.5 points more
   ([REPORT.md](REPORT.md), section 5).
-- About 41 ms per decision on an RTX 5090.
-- To our knowledge, it and its sibling are the first public poker models built on [Kev](https://github.com/jaredpalmer/kev).
+- **Doubled its own score** in about 6 GPU-hours on rented consumer cards.
+- **A first.** To our knowledge, it and its sibling are the first public poker models built on [Kev](https://github.com/jaredpalmer/kev).
 
 It is trained for 100 bb cash games. For short stacks and Spin & Go, use [kev-4b-poker](https://github.com/vitaminwater333/kev-4b-poker), which continues from this model.
 
