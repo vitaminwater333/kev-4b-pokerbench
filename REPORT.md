@@ -6,7 +6,7 @@
 That is 11.6 points above the benchmark paper's own fine-tuned model, at half its size.**
 
 - **Far ahead of the PokerBench paper:** 91.7% / 88.1% exact match, against 80.1% / 76.5% for its fine-tuned Llama-3-8B.
-- **Best in its class:** the highest PokerBench score under 14B parameters we know of. The only higher scores we found are from Qwen3-14B
+- **Best in its class:** the highest published PokerBench score under 14B parameters. The only higher scores we found are from Qwen3-14B
   fine-tunes, which are 3.5 times larger (section 5).
 - **Fast, and always legal:** one forward pass, about 41 ms on an RTX 5090, choosing only among the legal options.
 - **Cheap:** about 6 GPU-hours on rented consumer cards.

@@ -1,6 +1,6 @@
 # kev-4b-pokerbench
 
-**The strongest PokerBench model under 14B parameters that we know of. 91.7% pre-flop, 88.1% post-flop, from just 4B parameters.**
+**The highest published PokerBench score under 14B parameters. 91.7% pre-flop, 88.1% post-flop, from just 4B parameters.**
 
 It makes about half the errors of the PokerBench paper's own fine-tuned model at half the size. It scores every legal option in a single forward pass,
 about 41 ms on an RTX 5090, and can never choose an illegal move.
@@ -21,7 +21,7 @@ about 41 ms on an RTX 5090, and can never choose an illegal move.
 - **Doubled its own score** in about 6 GPU-hours on rented consumer cards.
 - **A first.** To our knowledge, it and its sibling are the first public poker models built on [Kev](https://github.com/jaredpalmer/kev).
 
-It is trained for 100 bb cash games. For short stacks and Spin & Go, use [kev-4b-poker](https://github.com/vitaminwater333/kev-4b-poker), which continues from this model.
+It is trained for 100 bb cash games. For short stacks, use [kev-4b-poker](https://github.com/vitaminwater333/kev-4b-poker), which continues from this model.
 
 ## Quick start
 
