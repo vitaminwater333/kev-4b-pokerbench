@@ -1,0 +1,9 @@
+kev-4b-pokerbench: Kev-4B trained on all of PokerBench
+Copyright 2026 the authors of this repository. Licensed under the Apache License, Version 2.0.
+
+This project builds on the following work:
+
+- Kev and Kev-4B, by Jared Palmer. Apache-2.0. https://github.com/jaredpalmer/kev
+- Qwen3.5-4B-Base, by the Qwen team. Apache-2.0. https://huggingface.co/Qwen/Qwen3.5-4B-Base
+- PokerBench, by Zhuang et al. (AAAI 2025). https://huggingface.co/datasets/RZ412/PokerBench
+  Used for training and testing; its data is not redistributed here.
